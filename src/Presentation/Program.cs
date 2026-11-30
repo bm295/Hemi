@@ -1,3 +1,4 @@
+using Hemi.Application.KitchenDispatch;
 using Hemi.Application;
 using Hemi.Application.Sagas.Legacy;
 using Hemi.Application.Workflows.Abstractions;
@@ -101,7 +102,10 @@ if (!useInMemoryFnb)
     builder.Services.AddHostedService<WorkflowOutboxPublisherService>();
 }
 
+builder.Services.AddSingleton<KitchenDispatchOptimizer>();
+
 var app = builder.Build();
+app.MapKitchenDispatchEndpoints();
 
 /*app.MapGet("/", async (FnbManagementService service, CancellationToken cancellationToken) =>
 {
